@@ -2,7 +2,7 @@
 > **Dự án:** AMIS MISA Accounting Automation & Reconciliation Assistant  
 > **Khách hàng / Doanh nghiệp áp dụng:** Công ty Cổ phần ZFUND
 > **Người phụ trách nghiệp vụ:** Kế toán trưởng  
-> **Phiên bản:** `v2.1.0` (Cập nhật chuẩn dữ liệu thực tế Tháng 10/2026)  
+> **Phiên bản:** `v2.5.0` (Cập nhật Kiến trúc Nghiệp vụ Toàn diện: Soạn thảo văn bản, Dự kiến thu chi, ClosedXML & Cổng khách hàng AI)  
 
 
 [![System Status](https://img.shields.io/badge/System-AMIS%20Assistant-blue.svg)](https://amis.misa.vn)
@@ -24,11 +24,19 @@
   - [3.2. Thuật toán Fuzzy Matching đối tác 8 cấp độ](#32-thuật-toán-fuzzy-matching-đối-tác-8-cấp-độ)
   - [3.3. Công thức kiểm soát cân bằng số dư ngân hàng](#33-công-thức-kiểm-soát-cân-bằng-số-dư-ngân-hàng)
   - [3.4. Quy tắc sinh số chứng từ](#34-quy-tắc-sinh-số-chứng-từ)
+- [IV. CÁC PHÂN HỆ MỞ RỘNG MỚI & LOGIC NGHIỆP VỤ NÂNG CAO](#iv-các-phân-hệ-mở-rộng-mới--logic-nghiệp-vụ-nâng-cao)
+  - [4.1. Phân hệ Soạn thảo văn bản & Hợp đồng tự động theo mẫu](#41-phân-hệ-soạn-thảo-văn-bản--hợp-đồng-tự-động-theo-mẫu-document--contract-generation-engine)
+  - [4.2. Phân hệ Kế hoạch Dự kiến thu chi & Trình sếp duyệt (Auto-Contract)](#42-phân-hệ-kế-hoạch-dự-kiến-thu-chi--trình-sếp-duyệt-cash-flow-planning--auto-contract-workflow)
+  - [4.3. Bảng kê Mua vào / Bán ra đọc file thực tế từ ổ đĩa (ClosedXML)](#43-bảng-kê-mua-vào--bán-ra-đọc-file-thực-tế-từ-ổ-đĩa-direct-excel-parsing-via-closedxml)
+  - [4.4. Cổng giao tiếp Khách hàng & Trợ lý Thông minh AI](#44-cổng-giao-tiếp-khách-hàng--trợ-lý-thông-minh-ai-customer-portal--ai-assistant)
+  - [4.5. Cơ chế Tải tệp Độc lập (HttpClient Blob Streaming)](#45-cơ-chế-tải-tệp-độc-lập-httpclient-blob-streaming)
+<!-- [TẠM ẨN THEO YÊU CẦU]
 - [IV. CÁC TÌNH HUỐNG ĐẶC BIỆT & CASE STUDY THỰC TẾ (ZFUND THÁNG 10/2026)](#iv-các-tình-huống-đặc-biệt--case-study-thực-tế-zfund-tháng-102026)
   - [4.1. Case 1: Khoản vay công ty liên kết (Sparkon 350M)](#41-case-1-khoản-vay-công-ty-liên-kết-sparkon-350m)
   - [4.2. Case 2: Tách mua công cụ dụng cụ (Bàn phím cơ HACOM)](#42-case-2-tách-mua-công-cụ-dụng-cụ-bàn-phím-cơ-hacom)
   - [4.3. Case 3: Giao dịch thẻ quốc tế & Tách phí giao dịch VPBank](#43-case-3-giao-dịch-thẻ-quốc-tế--tách-phí-giao-dịch-vpbank)
   - [4.4. Case 4: Lệnh chuyển tiền nội bộ giữa các tài khoản ngân hàng](#44-case-4-lệnh-chuyển-tiền-nội-bộ-giữa-các-tài-khoản-ngân-hàng)
+-->
 - [V. BÁO CÁO ĐỐI SOÁT SỐ DƯ THỰC TẾ](#v-báo-cáo-đối-soát-số-dư-thực-tế)
 - [VI. HƯỚNG DẪN 9 FILE EXCEL XUẤT CHO MISA AMIS](#vi-hướng-dẫn-9-file-excel-xuất-cho-misa-amis)
 
@@ -136,6 +144,68 @@ $$\text{Độ lệch (Diff)} = |\text{Số dư cuối sổ} - \text{Số dư tr�
 
 ---
 
+---
+
+## IV. CÁC PHÂN HỆ MỞ RỘNG MỚI & LOGIC NGHIỆP VỤ NÂNG CAO
+
+> [!NOTE]
+> Mục các tình huống đặc biệt (Case study Tháng 10/2026) trước đây tạm thời được ẩn để cập nhật và đồng bộ theo bộ đặc tả yêu cầu mở rộng mới của hệ thống (Soạn thảo văn bản, Dự kiến thu chi, Bảng kê ClosedXML & Cổng khách hàng AI).
+
+### 4.1. Phân hệ Soạn thảo văn bản & Hợp đồng tự động theo mẫu (Document & Contract Generation Engine)
+* **Bối cảnh & Mục tiêu:** Kế toán và doanh nghiệp thường xuyên phải soạn thảo nhiều văn bản pháp lý đi kèm giao dịch kinh tế (Hợp đồng lao động, Hồ sơ vay vốn ngân hàng, Hợp đồng thuê máy chủ / OS, Hợp đồng kinh tế đầu ra, Biên bản bàn giao nghiệm thu).
+* **Cơ chế tự động hóa:**
+  * Hệ thống tự động tích hợp thông tin pháp nhân của công ty đang làm việc (`Tên công ty`, `Mã số thuế`, `Địa chỉ trụ sở`) kết hợp thông tin đối tác/nhân sự (`Họ tên / Tên đối tác`, `MST / Số CCCD`, `Đại diện`, `Chức vụ`, `Địa chỉ`, `Giá trị hợp đồng`, `Thời hạn`).
+  * Hỗ trợ 5 biểu mẫu chuẩn:
+    1. **Hợp đồng lao động (`HDLD`):** Chuẩn Bộ luật Lao động, tự động điền chức danh, tiền lương, chế độ bảo hiểm.
+    2. **Hồ sơ đề nghị vay vốn ngân hàng (`VAY_VON`):** Lập phương án vay vốn, mục đích vay, số tiền và kế hoạch trả nợ.
+    3. **Hợp đồng thuê máy chủ / VPS / OS (`THUE_OS`):** Chi tiết cấu hình máy chủ, hạ tầng đám mây, giá trị dịch vụ.
+    4. **Hợp đồng kinh tế cung cấp dịch vụ / bán hàng (`HD_KINH_TE`):** Điều khoản thanh toán, bảo hành, quyền và nghĩa vụ các bên.
+    5. **Biên bản giao nhận & nghiệm thu (`BB_NGHIEM_THU`):** Căn cứ hợp đồng, nghiệm thu khối lượng bàn giao thực tế.
+  * **Định dạng xuất:** Tự động sinh tệp **Microsoft Word (.doc)** chuẩn typography và căn lề pháp lý, sẵn sàng in ấn hoặc ký số.
+
+### 4.2. Phân hệ Kế hoạch Dự kiến thu chi & Trình sếp duyệt (Cash Flow Planning & Auto-Contract Workflow)
+* **Bản chất nghiệp vụ:** Kế toán quản trị đi từ giao dịch thực tế $\rightarrow$ Lập kế hoạch dự kiến thu chi $\rightarrow$ Trình Ban Giám Đốc phê duyệt $\rightarrow$ Tự động sinh hợp đồng kinh tế tương ứng.
+* **Luồng xử lý (Approval & Auto-Contract Workflow):**
+  1. **Tổng hợp dữ liệu dòng tiền:**
+     * Tự động lấy số liệu dự thu, dự chi từ báo cáo AMIS.
+     * Cho phép kế toán nhập nhanh các khoản chi phí phát sinh mới ngoài kỳ gửi sếp duyệt.
+  2. **Bảng điều khiển KPI Dòng tiền:**
+     * *Tổng dự thu trong kỳ* (dòng tiền về từ hợp đồng, hóa đơn).
+     * *Tổng dự chi trong kỳ* (các khoản chi phí hoạt động, mua ngoài, thanh toán NCC).
+     * *Cân đối dòng tiền dự kiến (Thặng dư / Thiếu hụt)*.
+     * *Số lượng khoản chờ sếp duyệt*.
+  3. **Cơ chế Phê duyệt thông minh (1-Click Approval):**
+     * Ban Giám Đốc xem xét từng khoản đề xuất.
+     * Khi chọn **"Duyệt & Sinh HĐ"**: Hệ thống lập tức cập nhật trạng thái `Approved` của khoản chi, đồng thời **tự động liên kết và sinh ngay tệp Hợp đồng kinh tế** với giá trị và thông tin đối tác tương ứng, đảm bảo đầy đủ căn cứ pháp lý và bộ chứng từ hoàn chỉnh.
+
+### 4.3. Đọc dữ liệu Bảng kê Hóa đơn Mua vào / Bán ra thực tế từ ổ đĩa (Direct Excel Parsing via ClosedXML)
+* **Thay đổi kiến trúc:** Loại bỏ hoàn toàn dữ liệu giả định (mock data).
+* **Cơ chế quét tệp tự động:**
+  * Hệ thống tự động định vị thư mục dữ liệu của từng tháng theo đường dẫn `5. DU LIEU\THANG {MM}.{YYYY}` (hỗ trợ linh hoạt cả định dạng thư mục con `2. MUA HANG`, `3. BAN HANG` hoặc `{TaxCode}/purchase`, `{TaxCode}/sold`).
+  * Sử dụng thư viện `ClosedXML` đọc trực tiếp các tệp bảng kê chi tiết thực tế của doanh nghiệp: `*HDCTMuaVao*.xlsx`, `*HDCTBanRa*.xlsx`, `*Chi_tiet_HD_mua_vao*.xlsx`.
+  * Hiển thị đầy đủ các cột chuẩn kế toán: `Số HĐ`, `Ký hiệu`, `Ngày lập`, `Người bán / Người mua`, `Mã số thuế`, `Mặt hàng`, `Tiền chưa thuế`, `Thuế suất %`, `Tiền thuế`, `Tổng tiền thanh toán`, `Trạng thái CQT`.
+  * **Liên kết PDF gốc:** Tự động tìm kiếm file PDF gốc trong thư mục `purchase/pdf/` hoặc `sold/pdf/`, cung cấp nút **Tải PDF** để xem ngay hóa đơn gốc.
+
+### 4.4. Cổng giao tiếp Khách hàng & Trợ lý Kế toán Thông minh AI (Customer Portal & AI Assistant)
+* **Mục tiêu:** Kênh tra cứu và giao tiếp trực tiếp với khách hàng và nội bộ doanh nghiệp mà không cần kế toán phải trả lời thủ công từng câu hỏi.
+* **Tính năng chính:**
+  1. **Tra cứu Công nợ (Customer Debts):** Theo dõi số dư nợ đầu kỳ, phát sinh tăng (mua hàng trong kỳ), phát sinh giảm (đã thanh toán), số dư cuối kỳ và trạng thái nợ (trong hạn / quá hạn).
+  2. **Tra cứu Báo cáo Tồn kho (Inventory Stock):** Chi tiết từng mặt hàng về tồn đầu, nhập trong kỳ, xuất trong kỳ, tồn cuối kỳ, đơn giá bình quân và tổng giá trị tồn kho.
+  3. **Trợ lý AI Trực tuyến (Intelligent Chat Assistant):**
+     * Khách hàng và kế toán có thể hỏi đáp tự nhiên bằng tiếng Việt:
+       * *"COROCHTI hiện tại còn nợ bao nhiêu tiền?"*
+       * *"Kiểm tra tồn kho bàn phím cơ Logitech K845"*
+       * *"Còn bao nhiêu chiếc RAM Kingston 16GB trong kho?"*
+       * *"Tổng công nợ phải thu của toàn bộ khách hàng là bao nhiêu?"*
+     * Hệ thống xử lý ngôn ngữ tự nhiên (NLP) phân tích ý định (Intent), truy vấn số liệu thực tế từ cơ sở dữ liệu kế toán và phản hồi chính xác kèm format định dạng rõ ràng.
+
+### 4.5. Cơ chế Tải tệp Độc lập (HttpClient Blob Streaming)
+* Thay thế hoàn toàn cơ chế `window.open` (vốn hay bị các trình duyệt Chrome, Edge chặn dưới dạng popup không an toàn).
+* Sử dụng luồng tải nhị phân (Binary Blob) qua Angular HttpClient kích hoạt thẻ `<a download>` ngầm, đảm bảo 100% các tệp Excel AMIS, tệp nén ZIP, tệp PDF hóa đơn và văn bản Word (.doc) được tải tức thì về máy tính người dùng mà không bị popup chặn.
+
+<!--
+================================================================================
+[TẠM THỜI ẨN THEO YÊU CẦU ĐIỀU CHỈNH REQUIREMENTS - ĐANG CHUẨN HÓA LẠI THEO TÌNH HUỐNG MỚI]
 ## IV. CÁC TÌNH HUỐNG ĐẶC BIỆT & CASE STUDY THỰC TẾ (ZFUND THÁNG 10/2026)
 
 ![Before After Case Study](docs/images/before_after_case_study.png)
@@ -180,6 +250,8 @@ $$\text{Độ lệch (Diff)} = |\text{Số dư cuối sổ} - \text{Số dư tr�
   * Nhận diện cả 2 số tài khoản đều thuộc quyền sở hữu của Công ty CP ZFUND.
   * Tự động gộp cặp giao dịch thành **1 Chứng từ Chuyển tiền nội bộ duy nhất `CTNB00008`**.
   * Định khoản: **Nợ TK `11211` (VPBank) / Có TK `11212` (MBBank)**: `50.000.000 đ`.
+================================================================================
+-->
 
 ---
 
