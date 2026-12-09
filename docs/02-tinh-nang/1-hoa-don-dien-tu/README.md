@@ -7,6 +7,13 @@
 
 **Yêu cầu website đang thiết kế:** kho Drive thuộc tài khoản Google chung của công ty; nhân viên đăng nhập Google riêng, chờ quản trị viên công ty duyệt quyền. Backend dùng tài khoản kho để lưu chứng từ và kiểm tra dung lượng. Chi tiết và các điều kiện chưa triển khai ở [ADR-003](../../01-kien-truc/quyet-dinh/ADR-003-kho-drive-theo-cong-ty.md); không xem luồng WPF hiện tại là đã có phân quyền này.
 
+**Bản đồ cấu trúc đã dựng (chưa nối vào runtime):**
+- Server: `Server/Modules/FdiEInvoice/Contracts/CompanyVaultContracts.cs` định nghĩa thành viên, vai trò, quyết định quyền, kho công ty và mục lục gói.
+- Web Client: `Client/src/app/features/fdi-einvoice/storage/company-vault.models.ts` định nghĩa dữ liệu tương ứng cho giao diện.
+- Luồng FDI hiện hành vẫn dùng `Server/Modules/FdiEInvoice/FdiEInvoiceModule.cs` và giao diện `Client/src/app/features/fdi-einvoice/`; chưa chuyển sang OAuth, Drive hoặc PGlite.
+
+Các hợp đồng mới là khung triển khai theo ADR-003, chưa chứng minh tính năng đăng nhập, phê duyệt hay đồng bộ đã hoạt động. Cập nhật bản đồ này khi adapter và kiểm thử được bổ sung.
+
 ---
 
 ## 1. Mục tiêu & Bài toán nghiệp vụ
