@@ -6,4 +6,4 @@ Thư mục này lưu các đề xuất thay đổi kiến trúc lớn trước k
 
 | Mã RFC | Tiêu đề | Phân hệ ảnh hưởng | Trạng thái |
 | :--- | :--- | :--- | :--- |
-| [RFC-001](RFC-001-tai-cau-truc-phan-he-desktop-va-db.md) | Tái cấu trúc ứng dụng WPF và Database theo mô hình Phân hệ (thay thế định danh `fdi`) | `core`, `etax`, Desktop WPF, PostgreSQL | Đang xem xét |
+| [RFC-001](RFC-001-kien-truc-website-da-phan-he-va-db.md) | Kiến trúc Hệ thống Website Kế toán Thương mại Đa Phân hệ & Lưu trữ Lai THL | `core`, `etax`, `bank`, `amis`, `audit`, `cflow`, `portal` | Đề xuất phê duyệt |

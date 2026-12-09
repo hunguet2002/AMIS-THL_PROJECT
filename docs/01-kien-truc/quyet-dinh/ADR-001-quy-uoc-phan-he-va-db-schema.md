@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-09
 - **Trạng thái:** Chấp thuận
-- **Liên kết đề xuất:** [RFC-001](../de-xuat/RFC-001-tai-cau-truc-phan-he-desktop-va-db.md)
+- **Liên kết đề xuất:** [RFC-001](../de-xuat/RFC-001-kien-truc-website-da-phan-he-va-db.md)
 
 ## 1. Bối cảnh
 Hệ thống đang mở rộng từ các công cụ riêng lẻ (ứng dụng WPF lấy hóa đơn mang tên `fdi` và ứng dụng Web đối soát sao kê) thành một nền tảng Trợ lý Kế toán toàn diện gồm nhiều phân hệ. Cần một quy tắc đặt tên thống nhất từ tài liệu đến mã nguồn và PostgreSQL để dễ quản lý và mở rộng về sau.
