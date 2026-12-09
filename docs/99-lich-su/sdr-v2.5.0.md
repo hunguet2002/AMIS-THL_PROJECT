@@ -93,7 +93,7 @@ graph TD
 ## II. QUY TRÌNH NGHIỆP VỤ TỔNG THỂ (WORKFLOW)
 
 ### 2.1. Sơ đồ luồng End-to-End
-![Workflow Overview](docs/images/workflow_overview.png)
+![Workflow Overview](../images/workflow_overview.png)
 
 ### 2.2. Bảng phân bước hành động Người dùng vs Hệ thống
 | Bước | Tên bước & Phụ trách | Hành động của Kế toán | Xử lý kỹ thuật của Hệ thống |
@@ -208,7 +208,7 @@ $$\text{Độ lệch (Diff)} = |\text{Số dư cuối sổ} - \text{Số dư tr�
 [TẠM THỜI ẨN THEO YÊU CẦU ĐIỀU CHỈNH REQUIREMENTS - ĐANG CHUẨN HÓA LẠI THEO TÌNH HUỐNG MỚI]
 ## IV. CÁC TÌNH HUỐNG ĐẶC BIỆT & CASE STUDY THỰC TẾ (ZFUND THÁNG 10/2026)
 
-![Before After Case Study](docs/images/before_after_case_study.png)
+![Before After Case Study](../images/before_after_case_study.png)
 
 ### 4.1. Case 1: Khoản vay công ty liên kết (Sparkon 350M)
 * **Dữ liệu đầu vào:** Sao kê MBBank ngày 02/10/2026 ghi nhận:  
@@ -258,7 +258,7 @@ $$\text{Độ lệch (Diff)} = |\text{Số dư cuối sổ} - \text{Số dư tr�
 ## V. BÁO CÁO ĐỐI SOÁT SỐ DƯ THỰC TẾ
 *(Trích xuất thực tế dữ liệu giao dịch Tháng 10/2026 của ZFUND)*
 
-![Reconciliation Dashboard](docs/images/reconciliation_dashboard.png)
+![Reconciliation Dashboard](../images/reconciliation_dashboard.png)
 
 | Ngân hàng | Số tài khoản | TK Kế toán | Số dư đầu kỳ | Phát sinh Tăng (Thu) | Phát sinh Giảm (Chi) | Số dư cuối kỳ | Chênh lệch (Diff) | Trạng thái |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -270,7 +270,7 @@ $$\text{Độ lệch (Diff)} = |\text{Số dư cuối sổ} - \text{Số dư tr�
 
 ## VI. HƯỚNG DẪN 9 FILE EXCEL XUẤT CHO MISA AMIS
 
-![AMIS Import Guide](docs/images/amis_import_guide.png)
+![AMIS Import Guide](../images/amis_import_guide.png)
 
 Khi nạp file vào phần mềm MISA AMIS, kế toán cần lưu ý chọn đúng **Dòng tiêu đề (Header Row)** theo quy định của từng phân hệ:
 
