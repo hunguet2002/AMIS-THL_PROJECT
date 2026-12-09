@@ -1,6 +1,6 @@
 # 01. Kiến trúc hệ thống
 
-**Trạng thái hiện tại:** Đang chuyển đổi từ kiến trúc rời rạc (`v1.0`) sang **Kiến trúc Phân hệ Hợp nhất & Đa Schema (`v2.0` - Đề xuất chốt)**.
+**Trạng thái hiện tại:** Áp dụng **Kiến trúc Website Đa Phân hệ & Lưu trữ Lai (`v2.0`)**.
 > Nguồn [SDR v2.5.0](../99-lich-su/sdr-v2.5.0.md) chỉ dùng làm tư liệu tham khảo lịch sử, không tự động xem là kiến trúc đã nghiệm thu toàn hệ thống.
 
 ---
@@ -22,30 +22,34 @@
 flowchart TB
     subgraph EXT["Hệ thống Ngoại vi"]
         GDT["Cổng Tổng cục Thuế<br/>(HĐĐT & Thuế điện tử)"]
-        BANK["Ngân hàng eBanking<br/>(File Sao kê Excel/PDF)"]
-        MISA["MISA AMIS Kế toán<br/>(Import Excel / Đồng bộ Báo cáo)"]
+        BANK["Ngân hàng eBanking"]
+        MISA["MISA AMIS Kế toán"]
     end
 
-    subgraph APP["Hệ sinh thái Trợ lý Kế toán THL"]
-        WPF["Desktop Suite (WPF .NET 8)<br/>Đồng bộ Cổng Thuế, Tờ khai, Tệp gốc XML/PDF"]
-        WEB["Web Portal (Angular + .NET 8 API)<br/>Đối soát Ngân hàng, Hạch toán, Báo cáo & AI"]
-        AGENT["Sync Worker / Background Jobs<br/>Lập lịch cào & Kiểm toán tự động"]
+    subgraph CLIENT["Trình duyệt Web (Angular 20)"]
+        WEB["Website THL (Lazy Modules)"]
+        LOCALPG[("PGlite (OPFS) + Thư mục Documents")]
+        WEB <--> LOCALPG
     end
 
-    subgraph DATA["Hạ tầng Lưu trữ Hợp nhất"]
-        PG[("PostgreSQL Multi-Schema<br/>core | etax | bank | amis | audit | cflow")]
-        FS[("Kho Chứng từ Gốc<br/>XML / PDF / Mẫu Word-Excel")]
+    subgraph SERVER[".NET 10 Modular Monolith"]
+        API["Web API + SignalR Version Hub"]
+        WORKER["TaxSyncWorker (Đồng bộ Thuế ban đêm)"]
     end
 
-    GDT <--> WPF
-    BANK --> WEB
-    WPF <--> PG
-    WPF <--> FS
-    WEB <--> PG
-    WEB <--> FS
-    AGENT <--> PG
+    subgraph DATA["Lưu trữ Tối ưu"]
+        PG[("Central PostgreSQL<br/>(Auth, Tenant, Rules, SyncManifest)")]
+        DRIVE["Google Drive Khách hàng<br/>(Gói đồng bộ + XML/PDF gốc)"]
+    end
+
+    WEB <-->|"HTTPS + SignalR"| API
+    API <--> PG
+    WORKER -->|"Cào Thuế"| GDT
+    WORKER -->|"Đẩy gói + XML/PDF"| DRIVE
+    WORKER -->|"Ghi mục lục"| PG
+    LOCALPG <-->|"Kéo gói Delta"| DRIVE
     WEB --> MISA
-    MISA <--> AGENT
+    BANK --> WEB
 ```
 
 ---
