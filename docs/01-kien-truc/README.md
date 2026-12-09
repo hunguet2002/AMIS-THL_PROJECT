@@ -26,26 +26,26 @@ flowchart TB
         MISA["MISA AMIS Kế toán<br/>(Import Excel / Đồng bộ Báo cáo)"]
     end
 
-    subgraph APP["Hệ sinh thái Trợ lý Kế toán THL"]
-        WPF["Desktop Suite (WPF .NET 8)<br/>Đồng bộ Cổng Thuế, Tờ khai, Tệp gốc XML/PDF"]
-        WEB["Web Portal (Angular + .NET 8 API)<br/>Đối soát Ngân hàng, Hạch toán, Báo cáo & AI"]
-        AGENT["Sync Worker / Background Jobs<br/>Lập lịch cào & Kiểm toán tự động"]
+    subgraph APP["Website Trợ lý Kế toán THL (Web-First)"]
+        WEB["Web Portal (Angular 20 + PGlite/OPFS)<br/>Đa phân hệ Lazy-load, Lưu Documents"]
+        API[".NET 10 Modular Monolith API<br/>core | etax | bank | amis | audit | cflow | portal"]
+        WORKER["TaxSyncWorker<br/>Lập lịch đồng bộ Thuế ban đêm"]
     end
 
-    subgraph DATA["Hạ tầng Lưu trữ Hợp nhất"]
-        PG[("PostgreSQL Multi-Schema<br/>core | etax | bank | amis | audit | cflow")]
-        FS[("Kho Chứng từ Gốc<br/>XML / PDF / Mẫu Word-Excel")]
+    subgraph DATA["Hạ tầng Lưu trữ 4 Tầng"]
+        PG[("Central PostgreSQL + Redis<br/>Tài khoản, Quyền, Quy tắc, SyncManifest")]
+        GD[("Google Drive Công ty Khách<br/>Gói đồng bộ + XML/PDF gốc")]
     end
 
-    GDT <--> WPF
+    GDT <--> WORKER
     BANK --> WEB
-    WPF <--> PG
-    WPF <--> FS
-    WEB <--> PG
-    WEB <--> FS
-    AGENT <--> PG
+    WEB <--> API
+    API <--> PG
+    WORKER <--> PG
+    WORKER --> GD
+    GD <--> WEB
     WEB --> MISA
-    MISA <--> AGENT
+    MISA <--> API
 ```
 
 ---
