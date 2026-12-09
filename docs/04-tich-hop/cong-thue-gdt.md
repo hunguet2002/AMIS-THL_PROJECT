@@ -1,6 +1,6 @@
 # Tích hợp Cổng Tổng cục Thuế (HĐĐT & Thuế điện tử)
 
-- **Phân hệ phụ trách:** `etax` ([FTR-002](../02-tinh-nang/hoa-don-dien-tu/README.md), [FTR-003](../02-tinh-nang/to-khai-thue/README.md))
+- **Phân hệ phụ trách:** `etax` ([FTR-002](../02-tinh-nang/1-hoa-don-dien-tu/README.md))
 - **Ứng dụng thực thi chính:** Desktop Suite (`WPF .NET 8`)
 
 ---

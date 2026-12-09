@@ -26,12 +26,12 @@ Hệ thống tách độc lập theo từng mảng nghiệp vụ, đồng bộ t
 | Schema | Phân hệ | Phạm vi chính | Đặc tả |
 | :--- | :--- | :--- | :--- |
 | `core` | Lõi hệ thống | Quản lý doanh nghiệp (MST), người dùng, phân quyền, chế độ kế toán (`TT133` / `TT200`) | [Kiến trúc v2.0](docs/01-kien-truc/phien-ban/v2.0-kien-truc-phan-he-hop-nhat.md) |
-| `etax` | Hóa đơn & Thuế | Đồng bộ HĐĐT mua/bán, tờ khai, thông báo thuế, giấy nộp tiền từ Tổng cục Thuế | [`FTR-002`](docs/02-tinh-nang/hoa-don-dien-tu/README.md), [`FTR-003`](docs/02-tinh-nang/to-khai-thue/README.md) |
-| `bank` | Ngân hàng | Đọc sao kê đa ngân hàng, đối chiếu đối tác, xử lý chuyển tiền nội bộ và số dư | [`FTR-001`](docs/02-tinh-nang/ngan-hang-doi-soat/README.md) |
-| `amis` | MISA AMIS | Xuất tệp import chuẩn AMIS, đồng bộ danh mục, sổ cái và báo cáo tài chính | [`FTR-004`](docs/02-tinh-nang/dong-bo-bao-cao-amis/README.md) |
-| `audit` | Kiểm soát rủi ro | Kiểm tra đối chiếu số liệu, cảnh báo rủi ro MST nhà cung cấp và thiếu chứng từ | [`FTR-005`](docs/02-tinh-nang/kiem-soat-rui-ro/README.md) |
-| `cflow` | Dòng tiền & Hợp đồng | Kế hoạch thu chi, luồng duyệt và tự động hóa hợp đồng | [`FTR-006`](docs/02-tinh-nang/ke-hoach-dong-tien-hop-dong/README.md) |
-| `portal` | Cổng khách hàng & AI | Tra cứu công nợ, tồn kho và trợ lý hỏi đáp số liệu | [`FTR-007`](docs/02-tinh-nang/cong-khach-hang-ai/README.md) |
+| `etax` | Hóa đơn & Thuế | Đồng bộ HĐĐT mua/bán, bảng kê, kiểm tra rủi ro MST và xuất hồ sơ | [`1-hoa-don-dien-tu`](docs/02-tinh-nang/1-hoa-don-dien-tu/README.md) |
+| `bank` | Ngân hàng | Đọc sao kê đa ngân hàng, đối chiếu đối tác, xử lý chuyển tiền nội bộ và số dư | *Chưa sử dụng* |
+| `amis` | MISA AMIS | Xuất tệp import chuẩn AMIS, đồng bộ danh mục, sổ cái và báo cáo tài chính | *Chưa sử dụng* |
+| `audit` | Kiểm soát rủi ro | Kiểm tra đối chiếu số liệu, cảnh báo rủi ro MST nhà cung cấp và thiếu chứng từ | *Chưa sử dụng* |
+| `cflow` | Dòng tiền & Hợp đồng | Kế hoạch thu chi, luồng duyệt và tự động hóa hợp đồng | *Chưa sử dụng* |
+| `portal` | Cổng khách hàng & AI | Tra cứu công nợ, tồn kho và trợ lý hỏi đáp số liệu | *Chưa sử dụng* |
 
 ---
 

@@ -1,20 +1,24 @@
 # 02. Danh mục Tính năng theo Phân hệ
 
-Mỗi tính năng hoặc cụm tính năng được định danh bằng mã **`FTR-xxx`**, ánh xạ trực tiếp tới **Mã phân hệ / DB Schema** trong [Quy ước Phân hệ & DB Schema](../01-kien-truc/quy-uoc-phan-he-va-db.md).
-
-- **Thêm tính năng mới:** Sao chép từ [_mau-dac-ta-tinh-nang.md](_mau-dac-ta-tinh-nang.md). Bắt đầu từ một tệp `README.md` trong thư mục phân hệ và tách nhỏ thêm tệp khi nghiệp vụ mở rộng.
-- **Nguyên tắc xác nhận:** Các mô tả kế thừa từ [SDR v2.5.0](../99-lich-su/sdr-v2.5.0.md) chỉ được nâng lên trạng thái `Đã xác nhận` sau khi người phụ trách nghiệp vụ kế toán duyệt quy tắc và tiêu chí nghiệm thu.
+Thư mục này tập trung vào các phân hệ đang triển khai thực tế. Khi mở rộng thêm phân hệ mới, tạo thư mục theo số thứ tự từ mẫu [_mau-dac-ta-tinh-nang.md](_mau-dac-ta-tinh-nang.md).
 
 ---
 
-## Bản đồ Phân hệ & Tính năng
+## Tính năng đang triển khai
 
-| Mã | Tên Tính năng / Phân hệ | Schema (`DB`) | Nền tảng chính | Tài liệu | Trạng thái nghiệp vụ |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`FTR-001`** | Ngân hàng & Đối soát dòng tiền | `bank` | Web Portal | [Xem](ngan-hang-doi-soat/README.md) | Dự thảo — Chờ kế toán xác nhận mở rộng đa ngân hàng |
-| **`FTR-002`** | Hóa đơn điện tử & Bảng kê mua/bán | `etax` | Desktop WPF + Web | [Xem](hoa-don-dien-tu/README.md) | Dự thảo — Chờ chốt quy tắc HĐ điều chỉnh/thay thế |
-| **`FTR-003`** | Tờ khai thuế & Thông báo thuế | `etax` | Desktop WPF + Web | [Xem](to-khai-thue/README.md) | Dự thảo — Quy hoạch mới (mở rộng từ phân hệ `etax`) |
-| **`FTR-004`** | Xuất chứng từ & Đối chiếu MISA AMIS | `amis` | Web Portal + Worker | [Xem](dong-bo-bao-cao-amis/README.md) | Dự thảo — Cần xác nhận mẫu theo TT133 & TT200 |
-| **`FTR-005`** | Kiểm soát rủi ro ("Số đúng & Số phù hợp") | `audit` | Web Portal + Worker | [Xem](kiem-soat-rui-ro/README.md) | Đang thu thập từ khảo sát kế toán |
-| **`FTR-006`** | Kế hoạch dòng tiền & Tự động hóa hợp đồng | `cflow` | Web Portal | [Xem](ke-hoach-dong-tien-hop-dong/README.md) | Dự thảo — Cần chốt mẫu pháp lý chuẩn |
-| **`FTR-007`** | Cổng giao tiếp khách hàng & Trợ lý AI | `portal` | Web Portal | [Xem](cong-khach-hang-ai/README.md) | Dự thảo — Cần chốt phạm vi phân quyền khách hàng |
+| Thứ tự | Mã | Tên Tính năng / Phân hệ | Schema (`DB`) | Tài liệu | Trạng thái |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | `FTR-002` | Hóa đơn điện tử & Bảng kê mua/bán | `etax` | [1-hoa-don-dien-tu](1-hoa-don-dien-tu/README.md) | **Đang triển khai (Tính năng số 1)** |
+
+---
+
+## Các phân hệ quy hoạch tiếp theo *(Chưa sử dụng)*
+
+| Mã | Tên Tính năng / Phân hệ | Schema (`DB`) | Trạng thái |
+| :--- | :--- | :--- | :--- |
+| `FTR-001` | Ngân hàng & Đối soát dòng tiền | `bank` | Chưa sử dụng |
+| `FTR-003` | Tờ khai thuế & Thông báo thuế | `etax` | Chưa sử dụng |
+| `FTR-004` | Xuất chứng từ & Đối chiếu MISA AMIS | `amis` | Chưa sử dụng |
+| `FTR-005` | Kiểm soát rủi ro số liệu | `audit` | Chưa sử dụng |
+| `FTR-006` | Kế hoạch dòng tiền & Hợp đồng | `cflow` | Chưa sử dụng |
+| `FTR-007` | Cổng khách hàng & Trợ lý AI | `portal` | Chưa sử dụng |
