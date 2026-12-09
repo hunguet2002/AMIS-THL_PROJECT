@@ -6,5 +6,5 @@ Mỗi quyết định kiến trúc quan trọng được đánh số `ADR-001`, 
 
 | Mã ADR | Tiêu đề | Ngày | Trạng thái |
 | :--- | :--- | :--- | :--- |
-| [ADR-001](ADR-001-quy-uoc-phan-he-va-db-schema.md) | Chuẩn hóa mã phân hệ theo nghiệp vụ và Database Schema thay thế `fdi` | 2026-12-09 | Chấp thuận |
+| [ADR-001](ADR-001-quy-uoc-phan-he-va-db-schema.md) | Chuẩn hóa mã phân hệ theo nghiệp vụ và Database Schema | 2026-12-09 | Chấp thuận |
 | [ADR-002](ADR-002-quan-ly-tai-lieu-song-va-xac-nhan-nghiep-vu.md) | Quản lý tài liệu sống (Docs-as-Code) và quy tắc xác nhận nghiệp vụ kế toán | 2026-12-09 | Chấp thuận |

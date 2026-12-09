@@ -9,7 +9,7 @@
 
 | Nhóm tài liệu | Đường dẫn | Mục đích |
 | :--- | :--- | :--- |
-| **Quy ước Phân hệ & DB Schema** | [quy-uoc-phan-he-va-db.md](quy-uoc-phan-he-va-db.md) | Chuẩn hóa tên gọi từ Tài liệu → Code (WPF/Web) → PostgreSQL Schema (thay thế tên `fdi` cũ). |
+| **Quy ước Phân hệ & DB Schema** | [quy-uoc-phan-he-va-db.md](quy-uoc-phan-he-va-db.md) | Chuẩn hóa tên gọi từ Tài liệu → Code (Web/Desktop) → PostgreSQL Schema. |
 | **Lịch sử Phiên bản Kiến trúc** | [phien-ban/README.md](phien-ban/README.md) | Lưu trữ kiến trúc theo từng thế hệ (`v1.0`, `v2.0`...) để đối chiếu quá trình tiến hóa hệ thống. |
 | **Đề xuất Kiến trúc (RFC)** | [de-xuat/README.md](de-xuat/README.md) | Các phương án kỹ thuật đang thảo luận, đánh giá ưu/nhược điểm trước khi chốt. |
 | **Quyết định Kiến trúc (ADR)** | [quyet-dinh/README.md](quyet-dinh/README.md) | Nhật ký các quyết định kỹ thuật đã duyệt (`ADR-001`, `ADR-002`...) và hệ quả đi kèm. |

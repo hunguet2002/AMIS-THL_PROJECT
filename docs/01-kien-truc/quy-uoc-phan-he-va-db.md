@@ -1,8 +1,8 @@
 # Quy ước Phân hệ & Database Schema
 
-**Liên kết quyết định:** [ADR-001: Chuẩn hóa mã phân hệ và Database Schema thay thế tên `fdi`](quyet-dinh/ADR-001-quy-uoc-phan-he-va-db-schema.md)
+**Liên kết quyết định:** [ADR-001: Chuẩn hóa mã phân hệ và Database Schema](quyet-dinh/ADR-001-quy-uoc-phan-he-va-db-schema.md)
 
-Để dự án mở rộng lâu dài mà không bị phụ thuộc vào tên công cụ cũ (như `fdi`), toàn bộ hệ thống áp dụng **quy tắc định danh theo Nghiệp vụ (Domain-driven Module Naming)** thống nhất xuyên suốt 4 tầng: **Tài liệu → Mã tính năng → Namespace mã nguồn (WPF/Web) → PostgreSQL Schema**.
+Để dự án mở rộng lâu dài, toàn bộ hệ thống áp dụng **quy tắc định danh theo Nghiệp vụ (Domain-driven Module Naming)** thống nhất xuyên suốt 4 tầng: **Tài liệu → Mã tính năng → Namespace mã nguồn → PostgreSQL Schema**.
 
 ---
 
@@ -11,7 +11,7 @@
 | Mã Schema (`DB`) | Tên Phân hệ (Tiếng Việt) | Namespace Code (`.NET / WPF / Web`) | Phạm vi trách nhiệm chính | Mã Tính năng |
 | :--- | :--- | :--- | :--- | :--- |
 | **`core`** | Hệ thống Lõi & Danh mục dùng chung | `*.Core` | Quản lý doanh nghiệp (MST), người dùng, phân quyền, cấu hình kỳ kế toán, nhật ký hệ thống. | Nền tảng |
-| **`etax`** | Thuế điện tử, Hóa đơn & Tờ khai | `*.Modules.ETax` | Đồng bộ HĐĐT mua vào/bán ra, tờ khai thuế, thông báo thuế, tải XML/PDF gốc từ cổng Tổng cục Thuế *(thay thế hoàn toàn schema `fdi` cũ)*. | `FTR-002`, `FTR-003` |
+| **`etax`** | Thuế điện tử, Hóa đơn & Tờ khai | `*.Modules.ETax` | Đồng bộ HĐĐT mua vào/bán ra, tờ khai thuế, thông báo thuế, tải XML/PDF gốc từ cổng Tổng cục Thuế. | `FTR-002`, `FTR-003` |
 | **`bank`** | Ngân hàng & Đối soát dòng tiền | `*.Modules.Banking` | Đọc sao kê đa ngân hàng, nhận diện cột, đối chiếu đối tác, kiểm soát chênh lệch số dư, chuyển tiền nội bộ. | `FTR-001` |
 | **`amis`** | Kết nối & Đồng bộ MISA AMIS | `*.Modules.Amis` | Sinh 9 tệp Excel chuẩn Import AMIS, đồng bộ danh mục KH/NCC/VTHH, đối chiếu sổ cái và báo cáo tài chính. | `FTR-004` |
 | **`audit`** | Kiểm soát Rủi ro & Tuân thủ | `*.Modules.Audit` | Kiểm tra "Số đúng & Số phù hợp", cảnh báo thiếu chứng từ, quỹ tiền mặt âm, hóa đơn rủi ro thuế. | `FTR-005` |
@@ -22,9 +22,9 @@
 
 ## 2. Quy tắc đặt tên đối tượng dưới PostgreSQL
 
-1. **Bắt buộc dùng Schema theo phân hệ:** Không đặt bảng nghiệp vụ ở schema `public`, không dùng tên sản phẩm cũ (`fdi`).
+1. **Bắt buộc dùng Schema theo phân hệ:** Không đặt bảng nghiệp vụ trực tiếp ở schema `public`.
    - *Đúng:* `core.companies`, `etax.invoices`, `etax.invoice_items`, `etax.tax_declarations`, `bank.statements`, `amis.export_batches`.
-   - *Không dùng:* `fdi.invoices`, `public.tbl_hoadon`.
+   - *Không dùng:* `public.tbl_hoadon`.
 2. **Định dạng tên bảng và cột:**
    - Sử dụng `snake_case` chữ thường trên PostgreSQL để tránh lỗi phân biệt hoa/thường và dấu ngoặc kép khi viết truy vấn SQL.
    - Tên bảng ở dạng danh từ số nhiều tiếng Anh (`invoices`, `declarations`, `partners`).

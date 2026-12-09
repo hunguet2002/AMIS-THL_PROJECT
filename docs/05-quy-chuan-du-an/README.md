@@ -37,7 +37,7 @@ Cấu trúc chuẩn: `<loại>(<mã-phân-hệ>): <mô tả ngắn gọn>`
 - `docs(arch): khởi tạo kiến trúc v2.0 và quy ước multi-schema`
 - `docs(etax): bổ sung đặc tả FTR-003 đồng bộ tờ khai thuế`
 - `docs(accounting): cập nhật quy tắc RULE-005 phân loại CCDC sau họp kế toán`
-- `feat(etax): chuyển repository WPF từ schema fdi sang etax`
+- `feat(etax): chuẩn hóa repository sang schema etax`
 - `fix(bank): xử lý lệch ngày giao dịch chuyển tiền nội bộ`
 
 ---
