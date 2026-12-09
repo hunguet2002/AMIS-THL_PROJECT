@@ -1,7 +1,6 @@
 # Hóa đơn điện tử
 
-**Mã:** FTR-002  
-**Trạng thái:** Dự thảo, chờ kế toán xác nhận.
+**Mã:** FTR-002 · **Trạng thái:** Dự thảo, chờ kế toán xác nhận.
 
 [SDR v2.5.0](../../99-lich-su/sdr-v2.5.0.md) đề cập hóa đơn XML/Excel và bảng kê mua vào, bán ra. Phạm vi đồng bộ cổng thuế và FDI cần được xác nhận riêng.
 

@@ -1,7 +1,6 @@
 # Ngân hàng và đối soát
 
-**Mã:** FTR-001  
-**Trạng thái:** Dự thảo, chờ kế toán xác nhận.
+**Mã:** FTR-001 · **Trạng thái:** Dự thảo, chờ kế toán xác nhận.
 
 Theo [SDR v2.5.0](../../99-lich-su/sdr-v2.5.0.md), phạm vi được đề cập gồm nhập sao kê, nhận diện cột, đối chiếu đối tác, gợi ý hạch toán, kiểm tra số dư và xuất dữ liệu nhập MISA AMIS.
 
