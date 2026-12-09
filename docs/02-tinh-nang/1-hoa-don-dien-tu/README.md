@@ -5,6 +5,8 @@
 - **Nền tảng hiện có:** Desktop Suite (`WPF .NET` + `PostgreSQL` / `Local JSON`) — Đã hoàn thiện nghiệp vụ lõi, sẵn sàng chuyển dịch lên nền tảng Website THL theo [RFC-001](../../01-kien-truc/de-xuat/RFC-001-kien-truc-website-da-phan-he-va-db.md)
 - **Trạng thái kỹ thuật:** `Đã vận hành trên bản WPF` (Đầy đủ đồng bộ cổng Thuế, lập lịch tự động, kiểm tra rủi ro MST và xuất bộ hồ sơ kiểm toán)
 
+**Yêu cầu website đang thiết kế:** kho Drive thuộc tài khoản Google chung của công ty; nhân viên đăng nhập Google riêng, chờ quản trị viên công ty duyệt quyền. Backend dùng tài khoản kho để lưu chứng từ và kiểm tra dung lượng. Chi tiết và các điều kiện chưa triển khai ở [ADR-003](../../01-kien-truc/quyet-dinh/ADR-003-kho-drive-theo-cong-ty.md); không xem luồng WPF hiện tại là đã có phân quyền này.
+
 ---
 
 ## 1. Mục tiêu & Bài toán nghiệp vụ
