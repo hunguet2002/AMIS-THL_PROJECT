@@ -40,3 +40,14 @@ Khi nghiệp vụ kế toán phát sinh mảng mới (ví dụ: Hải quan XNK h
 1. Chọn mã phân hệ ngắn gọn **3–6 ký tự** không trùng từ khóa SQL (ví dụ: `customs` hoặc `cus` cho Hải quan; `payroll` hoặc `hr` cho Lương & BHXH).
 2. Tạo thư mục đặc tả tương ứng trong [`docs/02-tinh-nang/`](../02-tinh-nang/README.md).
 3. Khai báo Module độc lập trong Solution WPF/Backend (`*.Modules.<ModuleName>`) gắn với hằng số Schema tương ứng.
+
+---
+
+## 4. Đồng bộ cấu trúc từ DB Master trên Server (`HUNG_DB4`) xuống `PGlite` máy khách (kiểm tra 2026-12-18)
+
+- **Bản `main(server)` trên SQL Server (`HUNG_DB4`):** `SqlMasterSchemaRepository` tự động khởi tạo CSDL `HUNG_DB4` (suy dẫn tự động từ `MasterDb` hoặc `IdentityDb` để tương thích cấu hình VPS hiện hành) với tập lệnh idempotent `Server/BuildingBlocks/Architecture/Sql/001_init_hung_db4.sql`. `HUNG_DB4` chứa:
+  - Schema quản trị `meta` (`meta.SystemState`, `meta.Modules`, `meta.ClientSchemaMigrations`, `meta.SchemaTableCatalog`, `meta.SchemaColumnCatalog`, `meta.SyncStreamCatalog`, `meta.ClientNodeTelemetry`).
+  - Đầy đủ 7 schema nghiệp vụ chuẩn ADR-001 (`core`, `etax`, `bank`, `amis`, `audit`, `cflow`, `portal`) với 28+ bảng gốc đặt tên `snake_case` khớp 1-1 với cấu trúc `PGlite` trên trình duyệt máy khách.
+- **Tự động phát hiện thay đổi cấu trúc & đẩy DDL tăng dần (`Schema v4+`):**
+  - Khi thêm phân hệ/bảng mới qua `IClientMigrationProvider`, qua API quản trị `POST /api/system/architecture/migrations` (`OWNER`), hoặc khi thêm trực tiếp bảng/cột mới vào 7 schema trên `HUNG_DB4` (được `MasterSchemaSyncBackgroundService` quét định kỳ 25 giây hoặc kích hoạt ngay qua `POST /api/system/architecture/sync-master`), Server tự động sinh kịch bản PostgreSQL idempotent (`CREATE SCHEMA IF NOT EXISTS`, `CREATE TABLE IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`), tăng `DbSchemaVersion` và phát tín hiệu qua HTTP Header `X-Schema-Version` cùng SignalR `/hubs/system-architecture` (`ArchitectureUpdated`).
+  - Trên máy khách, `ArchitectureSyncService` và `PgliteVaultService` đối chiếu `MAX(version)` trong bảng `public.schema_migrations` của từng kho `idb://thl-etax-<MST>` ở ổ `C:`, tự kéo các kịch bản DDL mới (`GET /api/system/architecture/client-migrations?fromVersion=...`) và nâng cấp trực tiếp cấu trúc bảng cục bộ mà không làm mất dữ liệu đã lưu.
